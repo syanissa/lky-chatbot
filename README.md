@@ -72,7 +72,7 @@ questions.** It answered from retrieved passages, said "not in my record" when i
 refused to comment after 2015, and corrected the false premise.
 
 ### Limitations of the evaluation
-Only 20 questions; the judge is an LLM and can be wrong; gold years were assigned by hand; the retrieval metric is lenient (any one of the top 5).
+There are only 20 questions asked for the evaluation, the judge is an LLM and can be wrong, gold years were assigned by hand, the retrieval metric is lenient (any one of the top 5).
 
 ## Data and copyright
 
