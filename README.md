@@ -1,4 +1,4 @@
-# What Would Lee Kuan Yew Do? A RAG chatbot over his speeches
+# "What Would Lee Kuan Yew Do?" Challenge, an RAG chatbot over his speeches
 
 An AI simulation of Lee Kuan Yew (1923-2015) that answers in the first person, in his pragmatic style, **only from retrieved passages of his real speeches and interviews**. It cites its sources, admits when something is not in its record, and refuses to comment on anything after his death on 23 March 2015.
 
