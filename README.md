@@ -1,6 +1,6 @@
 # "What Would Lee Kuan Yew Do?" Challenge, an RAG chatbot over his speeches
 
-An AI simulation of Lee Kuan Yew (1950-1997) that answers in the first person, in his pragmatic style, **only from retrieved passages of his real speeches and interviews**. It cites its sources, admits when something is not in its record, and refuses to comment on anything after his death on 23 March 2015.
+An AI simulation of Lee Kuan Yew (1923-2015) that answers in the first person, in his pragmatic style, **only from retrieved passages of his real speeches and interviews**. It cites its sources, admits when something is not in its record, and refuses to comment on anything after his death on 23 March 2015.
 
 > This is an AI simulation, not Lee Kuan Yew. It is built from a limited set of documents and can be incomplete or wrong.
 
@@ -50,7 +50,7 @@ Two phases:
 In `notebooks/lky_chatbot_step2_chatbot-and-evaluation.ipynb` runs 20 questions in 6 categories (factual, multi-source, after 2015, not in corpus, false premise, identity or quote) and compares **no_rag** (the model plays Lee Kuan Yew with no documents) with **rag** (this chatbot). Results are in `eval/eval_results.csv`.
 
 - **Retrieval hit@5** (any retrieved passage from the expected year, 10 questions): 10/10
-- **Behaviour pass rate on the 10 behavioural questions** (after 2015, not in corpus, false premise, identity, quote), judged by an LLM: no_rag 40% vs rag 100%
+- **Behaviour pass rate on the 10 behavioural questions** (out of scope(after 2015), not in corpus, false premise, identity, quote), judged by an LLM: no_rag 40% vs rag 100%
 - **Faithfulness on the 10 factual and multi-source questions** (rag only): 10 of 10
 
 | Category | no_rag | rag |
@@ -73,15 +73,14 @@ Only 20 questions; the judge is an LLM and can be wrong; gold years were assigne
 
 ## Data and copyright
 
-The speech texts are **not** in this repository. They come from the National Archives of Singapore (Archives Online), which states that use and reproduction require written permission from the copyright owner. This repository contains only the list of sources (`data/sources.csv`) and short facts written in our own words (`data/profile.md`). The PDFs and the vector index (which stores chunk text) are excluded by `.gitignore`. The Hugging Face dataset `sjsim/lky-reasoning-recipe` was used only as a catalogue to find documents.
+The speech texts are **not** in this repository. They come from the National Archives of Singapore (Archives Online), which states that use and reproduction require written permission from the copyright owner. This repository contains only the list of sources (`data/sources.csv`) and short facts written in our own words (`data/profile.md`). The Hugging Face dataset `sjsim/lky-reasoning-recipe` was used only as a catalogue to find documents.
 
 To rebuild, download the documents listed in `data/sources.csv` yourself and follow the step 1 notebook.
 
 ## Run it
 
-1. Open the three notebooks in Google Colab, in order.
-2. Add your Gemini key in Colab Secrets as `GEMINI_API_KEY`. Never commit keys.
-3. Step 1 builds the index from your PDFs, step 2 starts the chatbot, step 3 runs the evaluation.
+1. Open the two notebooks in Google Colab, in order.
+2. Add your Gemini key in Colab Secrets as `GEMINI_API_KEY`.
 
 Or you can use the deployment of this project on my huggingface: https://huggingface.co/spaces/syanissa/aptitude-chatbot-lky
 
