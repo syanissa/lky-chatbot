@@ -21,7 +21,7 @@ flowchart TD
 
 Two phases:
 1. **Index once** (`notebooks/lky_chatbot_step1_build-index.ipynb`): PDFs to text to chunks to a vector index.
-2. **Answer every question** (`notebooks/lky_chatbot_step2_chatbot-and-evaluation.ipynb`): embed the question, retrieve passages, and let Gemini answer from them under a persona prompt.
+2. **Answer every question** (`notebooks/lky_chatbot_step2_chatbot-and-evaluation.ipynb`): embed the question, retrieve passages, and let Gemini answer from them under a persona prompt and evaluate the asnwer.
 
 ## Technical approach
 
