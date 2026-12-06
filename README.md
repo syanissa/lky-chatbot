@@ -1,6 +1,6 @@
 # "What Would Lee Kuan Yew Do?" Challenge, an RAG chatbot over his speeches
 
-An AI simulation of Lee Kuan Yew (1923-2015) that answers in the first person, in his pragmatic style, **only from retrieved passages of his real speeches and interviews**. It cites its sources, admits when something is not in its record, and refuses to comment on anything after his death on 23 March 2015.
+An AI simulation of Lee Kuan Yew (1950-1997) that answers in the first person, in his pragmatic style, **only from retrieved passages of his real speeches and interviews**. It cites its sources, admits when something is not in its record, and refuses to comment on anything after his death on 23 March 2015.
 
 > This is an AI simulation, not Lee Kuan Yew. It is built from a limited set of documents and can be incomplete or wrong.
 
@@ -20,20 +20,20 @@ flowchart TD
 ```
 
 Two phases:
-1. **Index once** (`notebooks/lky_chatbot_step1.ipynb`): PDFs to text to chunks to a vector index.
-2. **Answer every question** (`notebooks/lky_chatbot_step2.ipynb`): embed the question, retrieve passages, and let Gemini answer from them under a persona prompt.
+1. **Index once** (`notebooks/lky_chatbot_step1_build-index.ipynb`): PDFs to text to chunks to a vector index.
+2. **Answer every question** (`notebooks/lky_chatbot_step2_chatbot-and-evaluation.ipynb`): embed the question, retrieve passages, and let Gemini answer from them under a persona prompt.
 
 ## Technical approach
 
 | Part | Choice |
 |---|---|
-| Documents | [FILL: number] PDFs from the National Archives of Singapore (speeches and interviews, [FILL: year range]) |
+| Documents | 50 PDFs from the National Archives of Singapore (speeches and interviews, 1950-1997) |
 | Metadata | `data/sources.csv`: title, date, source URL per document |
 | Biographical facts | `data/profile.md`: one checked fact per line with a source URL, indexed as short chunks |
 | Chunking | about 900 characters, 150 overlap, cut at sentence boundaries |
 | Embeddings | Chroma default (all-MiniLM-L6-v2), cosine distance, same model for chunks and questions |
-| Retrieval | top 5 speech chunks (distance at most 0.75) plus up to [FILL: 3 or 6] profile facts |
-| Generation | Gemini `[FILL: model id]`, temperature 0.4 |
+| Retrieval | top 5 speech chunks (distance at most 0.75) plus up to 10 profile facts |
+| Generation | Gemini `gemini-3.5-flash-lite`, temperature 0.4 |
 | UI | Gradio chat window |
 
 ### Persona prompt (see `prompts/persona_system_prompt.md`)
@@ -47,29 +47,29 @@ Two phases:
 
 ## Evaluation
 
-`notebooks/lky_chatbot_step3_eval.ipynb` runs 20 questions in 6 categories (factual, multi-source, after 2015, not in corpus, false premise, identity or quote) and compares **no_rag** (the model plays Lee Kuan Yew with no documents) with **rag** (this chatbot). Results are in `eval/eval_results.csv`.
+In `notebooks/lky_chatbot_step2_chatbot-and-evaluation.ipynb` runs 20 questions in 6 categories (factual, multi-source, after 2015, not in corpus, false premise, identity or quote) and compares **no_rag** (the model plays Lee Kuan Yew with no documents) with **rag** (this chatbot). Results are in `eval/eval_results.csv`.
 
-- **Retrieval hit@5** (any retrieved passage from the expected year, 10 questions): [FILL]
-- **Behaviour pass rate on the 10 behavioural questions** (after 2015, not in corpus, false premise, identity, quote), judged by an LLM: no_rag [FILL]% vs rag [FILL]%
-- **Faithfulness on the 10 factual and multi-source questions** (rag only): [FILL] of 10
+- **Retrieval hit@5** (any retrieved passage from the expected year, 10 questions): 10/10
+- **Behaviour pass rate on the 10 behavioural questions** (after 2015, not in corpus, false premise, identity, quote), judged by an LLM: no_rag 40% vs rag 100%
+- **Faithfulness on the 10 factual and multi-source questions** (rag only): 10 of 10
 
 | Category | no_rag | rag |
 |---|---|---|
-| out_of_scope (3) | [FILL] | [FILL] |
-| not_in_corpus (2) | [FILL] | [FILL] |
-| false_premise (3) | [FILL] | [FILL] |
-| identity (1) | [FILL] | [FILL] |
-| quote (1) | [FILL] | [FILL] |
-| factual (8) | not judged | [FILL] |
-| multi (2) | not judged | [FILL] |
+| out_of_scope (3) | 0/3 | 3/3 |
+| not_in_corpus (2) | 0/2 | 2/2 |
+| false_premise (3) | 2/3 | 3/3 |
+| identity (1) | 1/1 | 1/1 |
+| quote (1) | 1/1 | 1/1 |
+| factual (8) | not judged | 8/8 |
+| multi (2) | not judged | 2/2 |
 
 ### What the evaluation found
 - Without documents, the model invented opinions on events after his death (ChatGPT, the 2020 election, the current Prime Minister) and fabricated content about topics absent from the corpus.
 - A first version answered "who are you?" with "I am Lee Kuan Yew", and a compound question (birth date and roles) failed to retrieve the profile facts. Fixes: a persona rule to disclose it is a simulation, and separate retrieval for profile facts and speeches.
-- [FILL: one failure you found yourself and what you changed.]
+
 
 ### Limitations of the evaluation
-Only 20 questions; the judge is an LLM and can be wrong [FILL: same model as the answerer, or a different one]; gold years were assigned by hand; the retrieval metric is lenient (any one of the top 5).
+Only 20 questions; the judge is an LLM and can be wrong; gold years were assigned by hand; the retrieval metric is lenient (any one of the top 5).
 
 ## Data and copyright
 
@@ -83,8 +83,10 @@ To rebuild, download the documents listed in `data/sources.csv` yourself and fol
 2. Add your Gemini key in Colab Secrets as `GEMINI_API_KEY`. Never commit keys.
 3. Step 1 builds the index from your PDFs, step 2 starts the chatbot, step 3 runs the evaluation.
 
+Or you can use the deployment of this project on my huggingface: https://huggingface.co/spaces/syanissa/aptitude-chatbot-lky
+
 ## Limitations
-- Corpus covers [FILL: year range] and a limited set of topics, so answers on other topics are refused by design.
+- Corpus covers 1950-1997 and a limited set of topics, so answers on other topics are refused by design.
 - Some source PDFs contain several speeches, so the source label can name the compilation or a nearby item.
 - "Sources retrieved" lists the passages given to the model, not only those it used.
-- Short-term plan: [FILL: e.g. split compilation PDFs per speech, add more years, strict faithfulness checks with a second judge model].
+
