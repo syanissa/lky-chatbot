@@ -64,9 +64,12 @@ In `notebooks/lky_chatbot_step2_chatbot-and-evaluation.ipynb` runs 20 questions 
 | multi (2) | not judged | 2/2 |
 
 ### What the evaluation found
-- Without documents, the model invented opinions on events after his death (ChatGPT, the 2020 election, the current Prime Minister) and fabricated content about topics absent from the corpus.
-- A first version answered "who are you?" with "I am Lee Kuan Yew", and a compound question (birth date and roles) failed to retrieve the profile facts. Fixes: a persona rule to disclose it is a simulation, and separate retrieval for profile facts and speeches.
+- Without documents, the model is not reliable. In the no-RAG baseline (4/10 on the behaviour
+tests) it gave opinions on events after his death (ChatGPT, the 2020 election, the current Prime Minister), answered questions about topics absent from the corpus from memory, with specific details and quotes that cannot be verified against any source, accepted a false premise (studying law at Harvard).
 
+- **With RAG, the chatbot passed all 10 behaviour tests and all 10 factual and multi-source
+questions.** It answered from retrieved passages, said "not in my record" when it had no source,
+refused to comment after 2015, and corrected the false premise.
 
 ### Limitations of the evaluation
 Only 20 questions; the judge is an LLM and can be wrong; gold years were assigned by hand; the retrieval metric is lenient (any one of the top 5).
